@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jershza Snack Place | Fresh Food. Great Taste.</title>
+<meta name="description" content="Jershza Snack Place – Serving delicious meals, snacks, desserts, and refreshing drinks in Samal Village, Maluso, Basilan."/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">JERSHZA<span>●</span></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <strong>Added to order</strong>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">JERSHZA <span>SNACK</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#location">Location</a></li>
+  </ul>
+  <a href="#order" class="nav-cta">Order Now</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#order" onclick="closeMobile()">Order</a>
+  <a href="#location" onclick="closeMobile()">Location</a>
+  <a href="#order" onclick="closeMobile()" class="btn btn-orange" style="margin-top:1rem">Order Now</a>
+</div>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cartBar">
+  <div class="cart-count" id="cartCount">0</div>
+  <div class="cart-preview" id="cartPreview">No items yet</div>
+  <div class="cart-total-bar" id="cartTotalBar">₱0</div>
+  <button class="cart-open-btn" onclick="openCart()">View</button>
+</div>
+
+<!-- CART MODAL -->
+<div class="cart-modal" id="cartModal">
+  <div class="cart-backdrop" onclick="closeCart()"></div>
+  <div class="cart-drawer">
+    <div class="cart-drawer-title">Your Order 🛒</div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cartTotal">₱0</span>
+    </div>
+    <button class="cart-checkout" onclick="checkout()">Send Order via WhatsApp 📱</button>
+  </div>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="home">
+  <div class="hero-video-bg"></div>
+
+  <div class="hero-floaters">
+    <div class="floater f1">
+      <div class="floater-img">🍗</div>
+      <div class="floater-text">
+        <div class="name">Fried Chicken</div>
+        <div class="price">Ask us!</div>
+      </div>
+    </div>
+    <div class="floater f2">
+      <div class="floater-img">🥭</div>
+      <div class="floater-text">
+        <div class="name">Mango Shake</div>
+        <div class="price">Ask us!</div>
+      </div>
+    </div>
+    <div class="floater f3">
+      <div class="floater-img">🍹</div>
+      <div class="floater-text">
+        <div class="name">Halo-Halo</div>
+        <div class="price">Ask us!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Now Open · Samal Village, Maluso
+    </div>
+    <h1>FRESH FOOD.<br/><span class="line2">GREAT TASTE.</span></h1>
+    <p class="hero-sub">
+      Unforgettable dining experience — serving delicious meals, snacks,<br/>
+      desserts, and refreshing drinks in Samal Village, Maluso, Basilan.
+    </p>
+    <div class="hero-btns">
+      <a href="#order" class="btn btn-orange">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        Order Now
+      </a>
+      <a href="#menu" class="btn btn-ghost">View Menu</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ TRUST ═══════════ -->
+<section class="trust">
+  <div class="trust-grid">
+    <div class="trust-card reveal">
+      <span class="trust-icon">👥</span>
+      <span class="trust-num" data-target="2500">0</span>
+      <span class="trust-label">Facebook Followers</span>
+    </div>
+    <div class="trust-card reveal">
+      <span class="trust-icon">📸</span>
+      <span class="trust-num" data-target="734">0</span>
+      <span class="trust-label">Posts & Updates</span>
+    </div>
+    <div class="trust-card reveal">
+      <span class="trust-icon">⚡</span>
+      <span class="trust-num">Fast</span>
+      <span class="trust-label">Quick Service</span>
+    </div>
+    <div class="trust-card reveal">
+      <span class="trust-icon">🌿</span>
+      <span class="trust-num">Fresh</span>
+      <span class="trust-label">Daily Ingredients</span>
+    </div>
+    <div class="trust-card reveal">
+      <span class="trust-icon">🏠</span>
+      <span class="trust-num">2-in-1</span>
+      <span class="trust-label">Dine-In & Takeout</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about" class="about-section">
+  <div class="about">
+    <div class="about-text reveal-left">
+      <div class="sec-label">✦ Our Story</div>
+      <h2 class="sec-title">About <span>Jershza</span><br/>Snack Place</h2>
+      <p>Jershza Snack Place is a local food destination offering delicious meals, snacks, desserts, and refreshing beverages. We are committed to serving quality food and creating memorable dining experiences for our customers.</p>
+      <p>Located in the heart of Samal Village, Maluso, Basilan — we bring you the best flavors at affordable prices, with the warmth and hospitality you deserve.</p>
+      <div class="about-badges">
+        <span class="badge">🌿 Always Fresh</span>
+        <span class="badge">💰 Affordable</span>
+        <span class="badge">⚡ Fast Service</span>
+        <span class="badge">🏠 Dine-In & Takeout</span>
+      </div>
+    </div>
+    <div class="about-cards reveal-right">
+      <div class="about-info-card">
+        <div class="aic-icon">📍</div>
+        <div>
+          <div class="aic-title">Location</div>
+          <div class="aic-val">Samal Village, Maluso, Basilan, Philippines</div>
+        </div>
+      </div>
+      <div class="about-info-card">
+        <div class="aic-icon">📞</div>
+        <div>
+          <div class="aic-title">Contact</div>
+          <div class="aic-val"><a href="tel:09155905014">0915 590 5014</a></div>
+        </div>
+      </div>
+      <div class="about-info-card">
+        <div class="aic-icon">🕐</div>
+        <div>
+          <div class="aic-title">Operating Hours</div>
+          <div class="aic-val">
+            <div class="hours-row"><span>Monday – Friday</span><span>7:00 AM – 9:00 PM</span></div>
+            <div class="hours-row"><span>Saturday – Sunday</span><span>7:00 AM – 10:00 PM</span></div>
+            <div class="hours-row"><span>Holidays</span><span>8:00 AM – 8:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-info-card">
+        <div class="aic-icon">📘</div>
+        <div>
+          <div class="aic-title">Facebook</div>
+          <div class="aic-val">
+            <a href="https://facebook.com/JershzaSnackPlace" target="_blank">Jershza Snack Place</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MENU ═══════════ -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div class="sec-label">✦ What We Serve</div>
+    <h2 class="sec-title">Our <span>Menu</span></h2>
+    <p class="sec-sub">Freshly prepared every day — from hearty meals to refreshing drinks.</p>
+  </div>
+
+  <div class="menu-tabs" id="menuTabs">
+    <button class="tab active" data-cat="all">All</button>
+    <button class="tab" data-cat="meals">Main Meals</button>
+    <button class="tab" data-cat="snacks">Snacks</button>
+    <button class="tab" data-cat="desserts">Desserts</button>
+    <button class="tab" data-cat="shakes">Fruit Shakes</button>
+    <button class="tab" data-cat="sodas">Fruit Sodas</button>
+    <button class="tab" data-cat="drinks">Soft Drinks</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <!-- MAIN MEALS -->
+    <div class="menu-card visible-card reveal" data-cat="meals">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" alt="Meegoreng" loading="lazy"/>
+        <div class="best-badge">🔥 Best Seller</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Meegoreng</div>
+        <div class="card-desc">Savory stir-fried noodles tossed with vegetables, eggs, and our signature sauce.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Meegoreng')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="meals">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80" alt="Fried Chicken" loading="lazy"/>
+        <div class="best-badge">⭐ Popular</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Fried Chicken with Rice &amp; Gravy</div>
+        <div class="card-desc">Crispy golden fried chicken served with steamed rice and rich savory gravy.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Fried Chicken with Rice and Gravy')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="meals">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=400&q=80" alt="Pancit Guisado" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Pancit Guisado</div>
+        <div class="card-desc">Classic Filipino stir-fried noodles with vegetables and tender chicken slices.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Pancit Guisado')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-card visible-card reveal" data-cat="snacks">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&q=80" alt="Fries" loading="lazy"/>
+        <div class="best-badge">🔥 Best Seller</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Fries</div>
+        <div class="card-desc">Crispy golden french fries, perfectly salted and served hot.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Fries')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="snacks">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1599021456807-9fb9c0e03f4b?w=400&q=80" alt="Hotdog" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Hotdog</div>
+        <div class="card-desc">Juicy hotdog with fresh toppings, served in a soft toasted bun.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Hotdog')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="snacks">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Burger" loading="lazy"/>
+        <div class="best-badge">⭐ Popular</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Burger</div>
+        <div class="card-desc">Hearty burger with juicy patty, fresh lettuce, tomato, and special sauce.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Burger')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="snacks">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400&q=80" alt="Siomai" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Siomai</div>
+        <div class="card-desc">Steamed dumplings filled with seasoned meat, served with soy sauce and calamansi.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Siomai')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-card visible-card reveal" data-cat="desserts">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80" alt="Halo-Halo" loading="lazy"/>
+        <div class="best-badge">🔥 Must Try!</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Halo-Halo</div>
+        <div class="card-desc">Classic Filipino dessert with shaved ice, sweet beans, gulaman, sago, leche flan &amp; ube.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Halo-Halo')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="desserts">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1542444592-dded29ff6462?w=400&q=80" alt="Milo Dinosaur" loading="lazy"/>
+        <div class="best-badge">⭐ Fave!</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Milo Dinosaur</div>
+        <div class="card-desc">Iced Milo drink topped with a generous heap of Milo powder — sweet and indulgent.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Milo Dinosaur')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRUIT SHAKES -->
+    <div class="menu-card visible-card reveal" data-cat="shakes">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80" alt="Mango Shake" loading="lazy"/>
+        <div class="best-badge">🔥 Best Seller</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Mango Shake</div>
+        <div class="card-desc">Thick and creamy shake made with fresh ripe mangoes — tropical goodness in a glass.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Mango Shake')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="shakes">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80" alt="Avocado Shake" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Avocado Shake</div>
+        <div class="card-desc">Smooth and creamy avocado blended to perfection with milk and sugar.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Avocado Shake')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="shakes">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=400&q=80" alt="Blueberry Shake" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Blueberry Shake</div>
+        <div class="card-desc">Rich blueberry shake packed with antioxidants and bursting with fruity flavor.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Blueberry Shake')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="shakes">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1528825871115-3581a5387919?w=400&q=80" alt="Strawberry Shake" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Strawberry Shake</div>
+        <div class="card-desc">Sweet and refreshing strawberry shake made with real strawberry blends.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Strawberry Shake')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRUIT SODAS -->
+    <div class="menu-card visible-card reveal" data-cat="sodas">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80" alt="Lychee Soda" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Lychee Soda</div>
+        <div class="card-desc">Refreshing lychee-flavored soda with a floral sweetness and bubbly finish.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Lychee Soda')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="sodas">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80" alt="Green Apple Soda" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Green Apple Soda</div>
+        <div class="card-desc">Crisp and tangy green apple soda — the perfect thirst quencher on a hot day.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Green Apple Soda')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="sodas">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?w=400&q=80" alt="Watermelon Soda" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Watermelon Soda</div>
+        <div class="card-desc">Light and refreshing watermelon soda — sweet, pink, and perfectly bubbly.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Watermelon Soda')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOFT DRINKS -->
+    <div class="menu-card visible-card reveal" data-cat="drinks">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&q=80" alt="Pepsi" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Pepsi</div>
+        <div class="card-desc">Ice-cold Pepsi — the classic cola refreshment perfect with every meal.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Pepsi')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="drinks">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=400&q=80" alt="Mountain Dew" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Mountain Dew</div>
+        <div class="card-desc">Bold citrus-flavored Mountain Dew — energizing and refreshingly cold.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Mountain Dew')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="drinks">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1520201163981-8cc95007dd2a?w=400&q=80" alt="Sprite" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Sprite</div>
+        <div class="card-desc">Clean lemon-lime Sprite — crisp, light, and refreshing with every sip.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Sprite')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card visible-card reveal" data-cat="drinks">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=400&q=80" alt="Coke" loading="lazy"/>
+        <div class="best-badge">⭐ Classic</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Coca-Cola</div>
+        <div class="card-desc">The iconic Coke — nothing beats an ice-cold Coca-Cola with your favorite meal.</div>
+        <div class="card-footer">
+          <div class="card-price">₱ —</div>
+          <button class="add-btn" onclick="addToCart('Coca-Cola')">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ WHY CHOOSE US ═══════════ -->
+<section class="why">
+  <div class="why-header reveal">
+    <div class="sec-label">✦ Why Us</div>
+    <h2 class="sec-title">Why <span>Choose</span> Us</h2>
+    <p class="sec-sub">We don't just serve food — we create experiences worth coming back to.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-icon">🍽️</div><h3>Modern Restaurant Experience</h3><p>Clean, comfortable, and welcoming atmosphere that makes every visit memorable.</p></div>
+    <div class="why-card reveal"><div class="why-icon">🌿</div><h3>Fresh Ingredients Daily</h3><p>We source and prepare fresh ingredients every single day for the best flavor.</p></div>
+    <div class="why-card reveal"><div class="why-icon">⚡</div><h3>Fast Service</h3><p>Quick preparation without compromising quality — your time is valuable to us.</p></div>
+    <div class="why-card reveal"><div class="why-icon">💰</div><h3>Affordable Prices</h3><p>Enjoy premium food at prices that won't break the bank — great value every time.</p></div>
+    <div class="why-card reveal"><div class="why-icon">😊</div><h3>Friendly Staff</h3><p>Our team greets you with a genuine smile and makes sure you feel at home.</p></div>
+    <div class="why-card reveal"><div class="why-icon">🛋️</div><h3>Comfortable Atmosphere</h3><p>Relax and enjoy your meal in our clean, cozy, and welcoming dining space.</p></div>
+    <div class="why-card reveal"><div class="why-icon">📦</div><h3>Takeout Available</h3><p>In a hurry? Grab your favorite food to go — packed fresh and ready fast.</p></div>
+    <div class="why-card reveal"><div class="why-icon">📱</div><h3>Mobile Ordering Ready</h3><p>Order easily through our website or message us directly on Facebook Messenger.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ GALLERY ═══════════ -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header reveal">
+    <div class="sec-label">✦ Our Gallery</div>
+    <h2 class="sec-title">Food &amp; <span>Moments</span></h2>
+    <p class="sec-sub">Real food. Real smiles. Real memories at Jershza Snack Place.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item span2 span-r" onclick="openLightbox('🍗')">
+      <div class="g-placeholder g-dark-yellow">🍗</div>
+      <div class="g-overlay"><span>📸 View Photo</span></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('🥭')">
+      <div class="g-placeholder g-dark-red">🥭</div>
+      <div class="g-overlay"><span>📸 View</span></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('🍹')">
+      <div class="g-placeholder g-dark-teal">🍹</div>
+      <div class="g-overlay"><span>📸 View</span></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('🍔')">
+      <div class="g-placeholder g-dark-brown">🍔</div>
+      <div class="g-overlay"><span>📸 View</span></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('🥤')">
+      <div class="g-placeholder g-dark-blue">🥤</div>
+      <div class="g-overlay"><span>📸 View</span></div>
+    </div>
+    <div class="g-item" onclick="openLightbox('🍜')">
+      <div class="g-placeholder g-dark-purple">🍜</div>
+      <div class="g-overlay"><span>📸 View</span></div>
+    </div>
+  </div>
+  <p class="gallery-hint">⬆️ Replace emoji placeholders with your actual restaurant photos</p>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+  <div class="lightbox-img" id="lightboxImg"></div>
+</div>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section class="testimonials">
+  <div class="testi-header reveal">
+    <div class="sec-label">✦ Reviews</div>
+    <h2 class="sec-title">What People <span>Say</span></h2>
+  </div>
+  <div class="testi-wrap">
+    <div class="testi-track">
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Super sarap ng food, affordable pa! Lagi akong babalik dito. Masarap at murang-mura!</div><div class="testi-name">Maria S.</div><div class="testi-loc">Maluso, Basilan</div></div>
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Very clean and friendly place. Ang bilis ng service at masarap ang pagkain. Highly recommended!</div><div class="testi-name">Ahmed K.</div><div class="testi-loc">Samal Village</div></div>
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Best snack place in our area! The halo-halo is amazing. Perfect para sa mainit na araw!</div><div class="testi-name">Fatima R.</div><div class="testi-loc">Maluso</div></div>
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Highly recommended! Ang sarap ng fried chicken pati yung fruit shakes. Sobrang sulit!</div><div class="testi-name">Juan D.</div><div class="testi-loc">Basilan</div></div>
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Favorite ko na ito! Lagi kaming pumupunta dito ng pamilya ko. Solid yung Meegoreng!</div><div class="testi-name">Nora M.</div><div class="testi-loc">Maluso, Basilan</div></div>
+      <!-- Duplicates for infinite loop -->
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Super sarap ng food, affordable pa! Lagi akong babalik dito. Masarap at murang-mura!</div><div class="testi-name">Maria S.</div><div class="testi-loc">Maluso, Basilan</div></div>
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Very clean and friendly place. Ang bilis ng service at masarap ang pagkain. Highly recommended!</div><div class="testi-name">Ahmed K.</div><div class="testi-loc">Samal Village</div></div>
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Best snack place in our area! The halo-halo is amazing. Perfect para sa mainit na araw!</div><div class="testi-name">Fatima R.</div><div class="testi-loc">Maluso</div></div>
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Highly recommended! Ang sarap ng fried chicken pati yung fruit shakes. Sobrang sulit!</div><div class="testi-name">Juan D.</div><div class="testi-loc">Basilan</div></div>
+      <div class="testi-card"><div class="testi-quote">"</div><div class="stars">★★★★★</div><div class="testi-text">Favorite ko na ito! Lagi kaming pumupunta dito ng pamilya ko. Solid yung Meegoreng!</div><div class="testi-name">Nora M.</div><div class="testi-loc">Maluso, Basilan</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ORDER FORM ═══════════ -->
+<section class="order-section" id="order">
+  <div class="order-inner">
+    <div class="order-info reveal-left">
+      <div class="sec-label">✦ Place Your Order</div>
+      <h2 class="sec-title">Order <span>Online</span></h2>
+      <p>Fill out the form and we'll confirm your order right away via call or Messenger. Easy, fast, and hassle-free!</p>
+      <div class="order-features">
+        <div class="of">Dine-in reservations accepted</div>
+        <div class="of">Takeout orders ready in minutes</div>
+        <div class="of">Order confirmation via Messenger</div>
+        <div class="of">Special requests accommodated</div>
+        <div class="of">Group orders welcome</div>
+      </div>
+    </div>
+    <div class="order-form-card reveal-right">
+      <div class="form-title">Place Your Order 🍽️</div>
+      <div id="formMsg" class="form-msg" style="display:none"></div>
+      <form id="orderForm" onsubmit="submitOrder(event)" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="fname" placeholder="Your full name" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="phone" placeholder="09XX XXX XXXX" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email (Optional)</label>
+          <input type="email" id="email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Order Type *</label>
+          <select id="orderType" required onchange="toggleDelivery()">
+            <option value="">Select order type</option>
+            <option value="Dine-In">🍽️ Dine-In</option>
+            <option value="Takeout">📦 Takeout</option>
+            <option value="Delivery">🚴 Delivery</option>
+          </select>
+        </div>
+        <div class="form-group" id="deliveryGroup" style="display:none">
+          <label>Delivery Address</label>
+          <input type="text" id="deliveryAddr" placeholder="Your complete address"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Food Selection *</label>
+            <select id="foodSel" required>
+              <option value="">Choose item</option>
+              <optgroup label="🍽️ Main Meals">
+                <option>Meegoreng</option>
+                <option>Fried Chicken with Rice &amp; Gravy</option>
+                <option>Pancit Guisado</option>
+              </optgroup>
+              <optgroup label="🍟 Snacks">
+                <option>Fries</option>
+                <option>Hotdog</option>
+                <option>Burger</option>
+                <option>Siomai</option>
+              </optgroup>
+              <optgroup label="🍨 Desserts">
+                <option>Halo-Halo</option>
+                <option>Milo Dinosaur</option>
+              </optgroup>
+              <optgroup label="🥤 Fruit Shakes">
+                <option>Mango Shake</option>
+                <option>Avocado Shake</option>
+                <option>Blueberry Shake</option>
+                <option>Strawberry Shake</option>
+              </optgroup>
+              <optgroup label="🫧 Fruit Sodas">
+                <option>Lychee Soda</option>
+                <option>Green Apple Soda</option>
+                <option>Watermelon Soda</option>
+              </optgroup>
+              <optgroup label="🥤 Soft Drinks">
+                <option>Pepsi</option>
+                <option>Mountain Dew</option>
+                <option>Sprite</option>
+                <option>Coca-Cola</option>
+              </optgroup>
+              <option value="Other">Other (specify in notes)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantity *</label>
+            <input type="number" id="qty" placeholder="1" min="1" max="99" value="1" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="odate" required/>
+          </div>
+          <div class="form-group">
+            <label>Time *</label>
+            <input type="time" id="otime" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Instructions</label>
+          <textarea id="notes" placeholder="Any special requests, allergies, or additional notes..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">🍽️ Submit Order</button>
+      </form>
+      <button class="messenger-btn" onclick="openMessenger()">💬 Send via Facebook Messenger</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LOCATION ═══════════ -->
+<section id="location">
+  <div class="location-section">
+    <div class="loc-text reveal-left">
+      <div class="sec-label">✦ Find Us</div>
+      <h2 class="sec-title">Visit <span>Us</span></h2>
+      <div class="loc-cards">
+        <div class="loc-card">
+          <span class="loc-icon">📍</span>
+          <div class="loc-detail">
+            <div class="title">Address</div>
+            <div class="val">Samal Village, Maluso, Basilan, Philippines</div>
+          </div>
+        </div>
+        <div class="loc-card">
+          <span class="loc-icon">📞</span>
+          <div class="loc-detail">
+            <div class="title">Phone</div>
+            <div class="val"><a href="tel:09155905014">0915 590 5014</a></div>
+          </div>
+        </div>
+        <div class="loc-card">
+          <span class="loc-icon">🕐</span>
+          <div class="loc-detail">
+            <div class="title">Hours</div>
+            <div class="val">Mon–Fri: 7AM–9PM · Sat–Sun: 7AM–10PM</div>
+          </div>
+        </div>
+        <div class="loc-card">
+          <span class="loc-icon">📘</span>
+          <div class="loc-detail">
+            <div class="title">Facebook</div>
+            <div class="val">
+              <a href="https://facebook.com/JershzaSnackPlace" target="_blank">Jershza Snack Place</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="loc-btns">
+        <a href="tel:09155905014" class="btn btn-orange">📞 Call Now</a>
+        <button class="btn btn-ghost" onclick="openMessenger()">💬 Message Us</button>
+      </div>
+    </div>
+    <a href="https://maps.google.com/?q=Samal+Village+Maluso+Basilan" target="_blank" class="map-frame reveal-right">
+      <div class="map-grid"></div>
+      <div class="map-content">
+        <div class="map-pin">📍</div>
+        <div class="map-label">Jershza Snack Place</div>
+        <div class="map-sub">Samal Village, Maluso, Basilan</div>
+        <div class="map-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+            <polyline points="15,3 21,3 21,9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          Open in Google Maps
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════ CTA BAND ═══════════ -->
+<section class="cta-band">
+  <div class="cta-content reveal">
+    <h2>READY TO ORDER<br/><span>YOUR FAVE?</span></h2>
+    <p>Fresh food is waiting. Come dine in or order for takeout — we're ready for you!</p>
+    <div class="cta-btns">
+      <a href="#order" class="btn btn-orange">🍽️ Order Now</a>
+      <button class="btn btn-ghost" onclick="openMessenger()">💬 Message Us</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">JERSHZA <span>●</span> SNACK PLACE</div>
+      <p class="footer-desc">Serving fresh, delicious food in Samal Village, Maluso, Basilan. Dine-in and takeout available daily.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="https://facebook.com/JershzaSnackPlace" target="_blank" title="Facebook">📘</a>
+        <a class="social-btn" href="tel:09155905014" title="Call">📞</a>
+        <a class="social-btn" href="https://maps.google.com/?q=Samal+Village+Maluso+Basilan" target="_blank" title="Maps">🗺️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#menu">Main Meals</a></li>
+        <li><a href="#menu">Snacks</a></li>
+        <li><a href="#menu">Desserts</a></li>
+        <li><a href="#menu">Fruit Shakes</a></li>
+        <li><a href="#menu">Soft Drinks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="https://maps.google.com/?q=Samal+Village+Maluso+Basilan" target="_blank">Google Maps</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:09155905014">0915 590 5014</a></li>
+        <li><a href="#order">Order Online</a></li>
+        <li><a href="https://facebook.com/JershzaSnackPlace" target="_blank">Facebook Page</a></li>
+        <li><a href="#location">Directions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Jershza Snack Place · Samal Village, Maluso, Basilan · Dine-In • Takeout</span>
+    <span>Made with ❤️ in Basilan</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
